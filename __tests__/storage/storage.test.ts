@@ -73,3 +73,16 @@ describe('LocalRepository – historia', () => {
     expect(await repo.loadProfile()).toEqual(['eggs']);
   });
 });
+
+describe('LocalRepository – ekran powitalny', () => {
+  it('domyślnie ekran powitalny nie jest ukończony', async () => {
+    expect(await new LocalRepository(new MemoryStore()).loadOnboarded()).toBe(false);
+  });
+
+  it('zapamiętuje ukończenie ekranu powitalnego', async () => {
+    const store = new MemoryStore();
+    await new LocalRepository(store).saveOnboarded();
+    expect(await new LocalRepository(store).loadOnboarded()).toBe(true);
+    expect(await store.getItem(STORAGE_KEYS.onboarded)).toBe('true');
+  });
+});

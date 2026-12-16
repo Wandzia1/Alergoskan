@@ -7,6 +7,8 @@ interface AppState {
   ready: boolean;
   profile: AllergenId[];
   history: HistoryEntry[];
+  onboarded: boolean;
+  completeOnboarding: () => void;
   toggleAllergen: (id: AllergenId) => void;
   addHistoryEntry: (entry: HistoryEntry) => void;
   clearHistory: () => void;
@@ -25,13 +27,15 @@ export function AppProvider({
   const [ready, setReady] = useState(false);
   const [profile, setProfile] = useState<AllergenId[]>([]);
   const [history, setHistory] = useState<HistoryEntry[]>([]);
+  const [onboarded, setOnboarded] = useState(false);
 
   useEffect(() => {
     let active = true;
-    Promise.all([repo.loadProfile(), repo.loadHistory()]).then(([p, h]) => {
+    Promise.all([repo.loadProfile(), repo.loadHistory(), repo.loadOnboarded()]).then(([p, h, o]) => {
       if (!active) return;
       setProfile(p);
       setHistory(h);
+      setOnboarded(o);
       setReady(true);
     });
     return () => {
@@ -57,13 +61,18 @@ export function AppProvider({
     [repo],
   );
 
+  const completeOnboarding = useCallback(() => {
+    setOnboarded(true);
+    void repo.saveOnboarded();
+  }, [repo]);
+
   const clearHistory = useCallback(() => {
     void repo.clearHistory().then(() => setHistory([]));
   }, [repo]);
 
   const value = useMemo(
-    () => ({ ready, profile, history, toggleAllergen, addHistoryEntry, clearHistory }),
-    [ready, profile, history, toggleAllergen, addHistoryEntry, clearHistory],
+    () => ({ ready, profile, history, onboarded, completeOnboarding, toggleAllergen, addHistoryEntry, clearHistory }),
+    [ready, profile, history, onboarded, completeOnboarding, toggleAllergen, addHistoryEntry, clearHistory],
   );
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

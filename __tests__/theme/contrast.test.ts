@@ -34,4 +34,18 @@ describe('zgodność palety aplikacji z WCAG 2.2 (kryterium 1.4.3, min. 4,5:1)',
   it('tekst przycisku głównego', () => {
     expect(contrastRatio(colors.primaryText, colors.primary)).toBeGreaterThanOrEqual(4.5);
   });
+
+  it.each([
+    ['text', 'surface'],
+    ['textSecondary', 'background'],
+    ['textSecondary', 'surface'],
+    ['textMuted', 'surface'],
+    ['primary', 'background'],
+    ['dangerSoft', 'background'],
+    ['warning', 'background'],
+    ['onAccent', 'danger'],
+    ['onAccent', 'warning'],
+  ] as const)('tekst %s na tle %s', (fg, bg) => {
+    expect(contrastRatio(colors[fg], colors[bg])).toBeGreaterThanOrEqual(4.5);
+  });
 });

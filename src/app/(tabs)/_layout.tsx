@@ -1,33 +1,40 @@
+import { Redirect } from 'expo-router';
 import { Tabs } from 'expo-router/js-tabs';
 import React from 'react';
-import { Text, type ColorValue } from 'react-native';
-import { colors } from '../../theme/theme';
-
-function TabIcon({ symbol, color }: { symbol: string; color: ColorValue }) {
-  return <Text style={{ fontSize: 20, color }}>{symbol}</Text>;
-}
+import { View } from 'react-native';
+import { HistoryIcon, ProfileIcon, ScanIcon } from '../../components/Icons';
+import { useApp } from '../../state/AppContext';
+import { colors, fonts } from '../../theme/theme';
 
 export default function TabsLayout() {
+  const { ready, onboarded } = useApp();
+
+  if (!ready) return <View style={{ flex: 1, backgroundColor: colors.background }} />;
+  // Przy pierwszym uruchomieniu użytkownik trafia na ekran powitalny.
+  if (!onboarded) return <Redirect href="/onboarding" />;
+
   return (
     <Tabs
       screenOptions={{
+        headerShown: false,
         tabBarActiveTintColor: colors.primary,
         tabBarInactiveTintColor: colors.textMuted,
-        headerTitleStyle: { color: colors.text },
+        tabBarStyle: { backgroundColor: colors.background, borderTopColor: colors.surfaceRaised, height: 84, paddingTop: 8 },
+        tabBarLabelStyle: { fontFamily: fonts.semibold, fontSize: 12 },
         sceneStyle: { backgroundColor: colors.background },
       }}
     >
       <Tabs.Screen
         name="index"
-        options={{ title: 'Skanuj', tabBarIcon: ({ color }) => <TabIcon symbol="▦" color={color} /> }}
+        options={{ title: 'Skanuj', tabBarIcon: ({ color }) => <ScanIcon color={color as string} size={24} /> }}
       />
       <Tabs.Screen
         name="history"
-        options={{ title: 'Historia', tabBarIcon: ({ color }) => <TabIcon symbol="☰" color={color} /> }}
+        options={{ title: 'Historia', tabBarIcon: ({ color }) => <HistoryIcon color={color as string} size={24} /> }}
       />
       <Tabs.Screen
         name="profile"
-        options={{ title: 'Mój profil', tabBarIcon: ({ color }) => <TabIcon symbol="♥" color={color} /> }}
+        options={{ title: 'Profil', tabBarIcon: ({ color }) => <ProfileIcon color={color as string} size={24} /> }}
       />
     </Tabs>
   );

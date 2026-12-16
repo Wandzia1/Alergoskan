@@ -1,45 +1,51 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import { render, screen, userEvent, waitFor } from '@testing-library/react-native';
 import React from 'react';
 import ProfileScreen from '../../src/app/(tabs)/profile';
-import { AppProvider, useApp } from '../../src/state/AppContext';
+import { useApp } from '../../src/state/AppContext';
+import { TestProviders } from '../../test-utils/providers';
 import { LocalRepository, MemoryStore } from '../../src/storage/storage';
 
-describe('Ekran „Mój profil” (test integracyjny z AppProvider i repozytorium)', () => {
-  it('wyświetla 14 przełączników alergenów', async () => {
+describe('Ekran „Profil” (test integracyjny z AppProvider i repozytorium)', () => {
+  it('wyświetla 14 kafelków alergenów jako pola wyboru', async () => {
     await render(
-      <AppProvider repository={new LocalRepository(new MemoryStore())}>
+      <TestProviders repository={new LocalRepository(new MemoryStore())}>
         <ProfileScreen />
-      </AppProvider>,
+      </TestProviders>,
     );
-    expect(screen.getAllByTestId(/^allergen-switch-/)).toHaveLength(14);
+    expect(screen.getAllByRole('checkbox')).toHaveLength(14);
+    expect(screen.getByTestId('profile-count')).toHaveTextContent('Nic nie zaznaczono');
   });
 
   it('zaznaczenie alergenu zapisuje profil w repozytorium', async () => {
     const repo = new LocalRepository(new MemoryStore());
+    const user = userEvent.setup();
     await render(
-      <AppProvider repository={repo}>
+      <TestProviders repository={repo}>
         <ProfileScreen />
-      </AppProvider>,
+      </TestProviders>,
     );
 
-    await fireEvent(screen.getByTestId('allergen-switch-milk'), 'valueChange', true);
-    await fireEvent(screen.getByTestId('allergen-switch-sesame'), 'valueChange', true);
+    await user.press(screen.getByRole('checkbox', { name: 'Mleko' }));
+    await user.press(screen.getByTestId('allergen-switch-sesame'));
 
-    expect(screen.getByTestId('allergen-switch-milk')).toHaveProp('value', true);
+    expect(screen.getByRole('checkbox', { name: 'Mleko' })).toBeChecked();
+    expect(screen.getByTestId('profile-count')).toHaveTextContent('2 alergeny w profilu');
     await waitFor(async () => expect(await repo.loadProfile()).toEqual(['milk', 'sesame']));
   });
 
   it('ponowne naciśnięcie odznacza alergen', async () => {
     const repo = new LocalRepository(new MemoryStore());
     await repo.saveProfile(['eggs']);
+    const user = userEvent.setup();
     await render(
-      <AppProvider repository={repo}>
+      <TestProviders repository={repo}>
         <ProfileScreen />
-      </AppProvider>,
+      </TestProviders>,
     );
 
-    await waitFor(() => expect(screen.getByTestId('allergen-switch-eggs')).toHaveProp('value', true));
-    await fireEvent(screen.getByTestId('allergen-switch-eggs'), 'valueChange', false);
+    await waitFor(() => expect(screen.getByTestId('allergen-switch-eggs')).toBeChecked());
+    await user.press(screen.getByTestId('allergen-switch-eggs'));
+    expect(screen.getByTestId('allergen-switch-eggs')).not.toBeChecked();
     await waitFor(async () => expect(await repo.loadProfile()).toEqual([]));
   });
 });

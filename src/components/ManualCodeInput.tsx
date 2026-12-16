@@ -1,12 +1,14 @@
 import React, { useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { validateBarcode } from '../domain/barcode';
-import { colors, radius, spacing } from '../theme/theme';
+import { colors, fonts, radius, spacing } from '../theme/theme';
+import { ArrowRightIcon } from './Icons';
 
 /** Pole do ręcznego wpisania kodu – alternatywa dla aparatu (np. uszkodzona etykieta). */
 export function ManualCodeInput({ onSubmit }: { onSubmit: (code: string) => void }) {
   const [value, setValue] = useState('');
   const [error, setError] = useState<string | undefined>();
+  const [focused, setFocused] = useState(false);
 
   const submit = () => {
     const result = validateBarcode(value);
@@ -21,7 +23,7 @@ export function ManualCodeInput({ onSubmit }: { onSubmit: (code: string) => void
   return (
     <View style={styles.wrapper}>
       <Text style={styles.label} nativeID="manual-code-label">
-        Albo wpisz kod ręcznie
+        KOD RĘCZNIE
       </Text>
       <View style={styles.row}>
         <TextInput
@@ -33,22 +35,26 @@ export function ManualCodeInput({ onSubmit }: { onSubmit: (code: string) => void
             setValue(text);
             if (error) setError(undefined);
           }}
+          onFocus={() => setFocused(true)}
+          onBlur={() => setFocused(false)}
           onSubmitEditing={submit}
           keyboardType="number-pad"
+          keyboardAppearance="dark"
           placeholder="np. 5901234123457"
           placeholderTextColor={colors.textMuted}
-          style={[styles.input, error ? styles.inputError : null]}
+          style={[styles.input, focused && styles.inputFocused, error ? styles.inputError : null]}
           maxLength={18}
           returnKeyType="search"
+          selectionColor={colors.primary}
         />
         <Pressable
           testID="manual-code-submit"
           accessibilityRole="button"
           accessibilityLabel="Sprawdź produkt"
           onPress={submit}
-          style={({ pressed }) => [styles.button, pressed && { opacity: 0.8 }]}
+          style={({ pressed }) => [styles.button, pressed && { transform: [{ scale: 0.94 }] }]}
         >
-          <Text style={styles.buttonText}>Sprawdź</Text>
+          <ArrowRightIcon size={24} color={colors.primaryText} strokeWidth={2.6} />
         </Pressable>
       </View>
       {error ? (
@@ -62,29 +68,31 @@ export function ManualCodeInput({ onSubmit }: { onSubmit: (code: string) => void
 
 const styles = StyleSheet.create({
   wrapper: { gap: spacing.sm },
-  label: { fontSize: 15, fontWeight: '600', color: colors.text },
+  label: { fontSize: 12, letterSpacing: 1.5, color: colors.textSecondary, fontFamily: fonts.semibold },
   row: { flexDirection: 'row', gap: spacing.sm },
   input: {
     flex: 1,
     minWidth: 0,
-    minHeight: 48,
+    height: 56,
     borderWidth: 1,
-    borderColor: colors.border,
+    borderColor: colors.borderStrong,
     borderRadius: radius.md,
     paddingHorizontal: spacing.md,
-    fontSize: 17,
+    fontSize: 18,
     backgroundColor: colors.surface,
     color: colors.text,
+    fontFamily: fonts.medium,
+    letterSpacing: 1,
   },
-  inputError: { borderColor: '#B3261E', borderWidth: 2 },
+  inputFocused: { borderColor: colors.primary },
+  inputError: { borderColor: colors.danger, borderWidth: 2 },
   button: {
-    minHeight: 48,
-    paddingHorizontal: spacing.lg,
+    width: 56,
+    height: 56,
     borderRadius: radius.md,
     backgroundColor: colors.primary,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  buttonText: { color: colors.primaryText, fontSize: 17, fontWeight: '700' },
-  error: { color: '#B3261E', fontSize: 14 },
+  error: { color: colors.dangerSoft, fontSize: 14, fontFamily: fonts.medium },
 });

@@ -12,6 +12,7 @@ export interface KeyValueStore {
 export const STORAGE_KEYS = {
   profile: 'alergoskan:profile:v1',
   history: 'alergoskan:history:v1',
+  onboarded: 'alergoskan:onboarded:v1',
 } as const;
 
 export const HISTORY_LIMIT = 50;
@@ -60,6 +61,15 @@ export class LocalRepository {
     const next = [entry, ...current.filter((e) => e.code !== entry.code)].slice(0, HISTORY_LIMIT);
     await this.store.setItem(STORAGE_KEYS.history, JSON.stringify(next));
     return next;
+  }
+
+  /** Czy użytkownik przeszedł ekran powitalny (pierwsze uruchomienie). */
+  async loadOnboarded(): Promise<boolean> {
+    return (await this.store.getItem(STORAGE_KEYS.onboarded)) === 'true';
+  }
+
+  async saveOnboarded(): Promise<void> {
+    await this.store.setItem(STORAGE_KEYS.onboarded, 'true');
   }
 
   async clearHistory(): Promise<void> {

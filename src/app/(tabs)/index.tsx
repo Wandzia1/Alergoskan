@@ -2,13 +2,18 @@ import { CameraView, useCameraPermissions, type BarcodeScanningResult } from 'ex
 import { useFocusEffect, useRouter } from 'expo-router';
 import React, { useCallback, useRef } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { CameraIcon } from '../../components/Icons';
 import { ManualCodeInput } from '../../components/ManualCodeInput';
+import { ScannerFrame } from '../../components/ScannerFrame';
 import { validateBarcode } from '../../domain/barcode';
+import { allergenCountLabel } from '../../domain/format';
 import { useApp } from '../../state/AppContext';
-import { colors, radius, spacing } from '../../theme/theme';
+import { colors, fonts, radius, spacing } from '../../theme/theme';
 
 export default function ScanScreen() {
   const router = useRouter();
+  const insets = useSafeAreaInsets();
   const { profile } = useApp();
   const [permission, requestPermission] = useCameraPermissions();
   // Blokada zapobiega wielokrotnemu otwarciu wyniku dla jednego skanu.
@@ -39,48 +44,58 @@ export default function ScanScreen() {
   );
 
   return (
-    <ScrollView contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled">
-      {profile.length === 0 ? (
+    <ScrollView
+      style={{ backgroundColor: colors.background }}
+      contentContainerStyle={[styles.container, { paddingTop: insets.top + 20 }]}
+      keyboardShouldPersistTaps="handled"
+    >
+      <View style={styles.topRow}>
+        <Text style={styles.brand}>ALERGOSKAN</Text>
         <Pressable
-          testID="empty-profile-hint"
           accessibilityRole="link"
           onPress={() => router.push('/profile')}
-          style={styles.hint}
+          style={[styles.pill, profile.length === 0 && styles.pillWarn]}
+          testID={profile.length === 0 ? 'empty-profile-hint' : 'profile-summary'}
         >
-          <Text style={styles.hintTitle}>Zacznij od profilu</Text>
-          <Text style={styles.hintText}>Zaznacz alergeny, których unikasz – dotknij, aby przejść do profilu.</Text>
+          <Text style={[styles.pillText, profile.length === 0 && styles.pillTextWarn]}>
+            {profile.length === 0 ? 'Ustaw profil →' : allergenCountLabel(profile.length)}
+          </Text>
         </Pressable>
-      ) : (
-        <Text style={styles.profileInfo} testID="profile-summary">
-          Sprawdzam pod kątem {profile.length} {profile.length === 1 ? 'alergenu' : 'alergenów'} z Twojego profilu
-        </Text>
-      )}
+      </View>
+
+      <Text style={styles.headline} accessibilityRole="header">
+        Skanuj.{'\n'}
+        <Text style={styles.headlineMuted}>Sprawdź.</Text>
+        {'\n'}Jedz spokojnie.
+      </Text>
 
       <View style={styles.cameraBox}>
         {permission?.granted ? (
-          <CameraView
-            style={StyleSheet.absoluteFill}
-            facing="back"
-            barcodeScannerSettings={{ barcodeTypes: ['ean13', 'ean8', 'upc_a', 'upc_e'] }}
-            onBarcodeScanned={onBarcodeScanned}
-          />
+          <>
+            <CameraView
+              style={StyleSheet.absoluteFill}
+              facing="back"
+              barcodeScannerSettings={{ barcodeTypes: ['ean13', 'ean8', 'upc_a', 'upc_e'] }}
+              onBarcodeScanned={onBarcodeScanned}
+            />
+            <ScannerFrame />
+          </>
         ) : (
           <View style={styles.permission}>
+            <CameraIcon size={34} color={colors.primary} />
             <Text style={styles.permissionText}>
-              Aby skanować kody kreskowe, aplikacja potrzebuje dostępu do aparatu. Obraz nie jest zapisywany ani
-              wysyłany.
+              Włącz aparat, aby skanować kody kreskowe. Obraz nie jest zapisywany ani wysyłany.
             </Text>
             <Pressable
               testID="grant-camera"
               accessibilityRole="button"
               onPress={requestPermission}
-              style={styles.permissionButton}
+              style={({ pressed }) => [styles.permissionButton, pressed && { opacity: 0.85 }]}
             >
               <Text style={styles.permissionButtonText}>Włącz aparat</Text>
             </Pressable>
           </View>
         )}
-        {permission?.granted ? <View pointerEvents="none" style={styles.frame} /> : null}
       </View>
       <Text style={styles.caption}>Skieruj aparat na kod kreskowy na opakowaniu</Text>
 
@@ -90,29 +105,36 @@ export default function ScanScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { padding: spacing.md, gap: spacing.md },
-  hint: { backgroundColor: '#E8F0FE', padding: spacing.md, borderRadius: radius.md },
-  hintTitle: { fontSize: 16, fontWeight: '700', color: colors.text },
-  hintText: { fontSize: 15, color: colors.text, marginTop: 2 },
-  profileInfo: { fontSize: 15, color: colors.textMuted },
+  container: { paddingHorizontal: 22, paddingBottom: spacing.xl, gap: 18 },
+  topRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  brand: { fontSize: 15, letterSpacing: 2, color: colors.primary, fontFamily: fonts.bold },
+  pill: {
+    paddingHorizontal: 12,
+    paddingVertical: 7,
+    borderRadius: 999,
+    borderWidth: 1,
+    borderColor: colors.borderStrong,
+    minHeight: 34,
+    justifyContent: 'center',
+  },
+  pillWarn: { borderColor: colors.warning, backgroundColor: 'rgba(255,181,71,0.12)' },
+  pillText: { fontSize: 13, color: colors.textSecondary, fontFamily: fonts.medium },
+  pillTextWarn: { color: colors.warning, fontFamily: fonts.semibold },
+  headline: { fontSize: 40, lineHeight: 41, letterSpacing: -1.5, color: colors.text, fontFamily: fonts.bold },
+  headlineMuted: { color: colors.textMuted },
   cameraBox: {
-    height: 260,
-    borderRadius: radius.lg,
+    height: 250,
+    borderRadius: radius.xl,
     overflow: 'hidden',
-    backgroundColor: '#11151A',
+    backgroundColor: colors.surface,
+    borderWidth: 1,
+    borderColor: colors.border,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  frame: {
-    width: '80%',
-    height: 130,
-    borderWidth: 3,
-    borderColor: '#FFFFFF',
-    borderRadius: radius.md,
-  },
-  caption: { textAlign: 'center', color: colors.textMuted, fontSize: 14 },
-  permission: { padding: spacing.lg, alignItems: 'center', gap: spacing.md },
-  permissionText: { color: '#FFFFFF', fontSize: 15, textAlign: 'center', lineHeight: 21 },
+  caption: { textAlign: 'center', color: colors.textSecondary, fontSize: 14, marginTop: -6, fontFamily: fonts.regular },
+  permission: { padding: spacing.lg, alignItems: 'center', gap: 14 },
+  permissionText: { color: colors.textSecondary, fontSize: 15, lineHeight: 21, textAlign: 'center', fontFamily: fonts.regular },
   permissionButton: {
     backgroundColor: colors.primary,
     paddingHorizontal: spacing.lg,
@@ -120,5 +142,5 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     borderRadius: radius.md,
   },
-  permissionButtonText: { color: '#FFFFFF', fontWeight: '700', fontSize: 16 },
+  permissionButtonText: { color: colors.primaryText, fontSize: 16, fontFamily: fonts.bold },
 });

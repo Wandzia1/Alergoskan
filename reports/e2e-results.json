@@ -90,12 +90,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1165,
+                  "duration": 1468,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-19T15:09:41.604Z",
+                  "startTime": "2026-12-05T17:44:10.935Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -105,7 +105,7 @@
           ],
           "id": "c31ff144dc4fee3acd0a-3739cf27ce709471dd56",
           "file": "app.spec.ts",
-          "line": 42,
+          "line": 44,
           "column": 5
         },
         {
@@ -124,12 +124,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2136,
+                  "duration": 2893,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-19T15:09:43.046Z",
+                  "startTime": "2026-12-05T17:44:12.584Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -139,7 +139,7 @@
           ],
           "id": "c31ff144dc4fee3acd0a-96887fe97a95733ddd66",
           "file": "app.spec.ts",
-          "line": 50,
+          "line": 52,
           "column": 5
         },
         {
@@ -158,12 +158,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2080,
+                  "duration": 2852,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-19T15:09:45.208Z",
+                  "startTime": "2026-12-05T17:44:15.489Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -173,7 +173,7 @@
           ],
           "id": "c31ff144dc4fee3acd0a-36b5eea88164f1f1778c",
           "file": "app.spec.ts",
-          "line": 58,
+          "line": 60,
           "column": 5
         },
         {
@@ -192,12 +192,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1701,
+                  "duration": 2881,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-19T15:09:47.317Z",
+                  "startTime": "2026-12-05T17:44:18.353Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -207,7 +207,7 @@
           ],
           "id": "c31ff144dc4fee3acd0a-c459e2ed1c73611459c8",
           "file": "app.spec.ts",
-          "line": 65,
+          "line": 67,
           "column": 5
         },
         {
@@ -226,12 +226,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1666,
+                  "duration": 2855,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-19T15:09:49.052Z",
+                  "startTime": "2026-12-05T17:44:21.246Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -241,7 +241,7 @@
           ],
           "id": "c31ff144dc4fee3acd0a-2b17e5cd28d4da050e93",
           "file": "app.spec.ts",
-          "line": 72,
+          "line": 74,
           "column": 5
         },
         {
@@ -260,12 +260,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 2050,
+                  "duration": 2789,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-19T15:09:50.730Z",
+                  "startTime": "2026-12-05T17:44:24.114Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -275,7 +275,7 @@
           ],
           "id": "c31ff144dc4fee3acd0a-8ab749ff81000fd13cc9",
           "file": "app.spec.ts",
-          "line": 78,
+          "line": 80,
           "column": 5
         },
         {
@@ -294,12 +294,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1710,
+                  "duration": 2905,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-19T15:09:52.787Z",
+                  "startTime": "2026-12-05T17:44:26.914Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -309,7 +309,7 @@
           ],
           "id": "c31ff144dc4fee3acd0a-b5155670926b5c023f59",
           "file": "app.spec.ts",
-          "line": 84,
+          "line": 86,
           "column": 5
         },
         {
@@ -328,12 +328,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1174,
+                  "duration": 1084,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-19T15:09:54.519Z",
+                  "startTime": "2026-12-05T17:44:29.831Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -343,7 +343,7 @@
           ],
           "id": "c31ff144dc4fee3acd0a-009a59b825f34b115ea1",
           "file": "app.spec.ts",
-          "line": 94,
+          "line": 96,
           "column": 5
         },
         {
@@ -362,12 +362,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 3565,
+                  "duration": 3786,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-19T15:09:55.704Z",
+                  "startTime": "2026-12-05T17:44:30.926Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -377,7 +377,7 @@
           ],
           "id": "c31ff144dc4fee3acd0a-a757ed3d27769de4e812",
           "file": "app.spec.ts",
-          "line": 102,
+          "line": 104,
           "column": 5
         },
         {
@@ -396,12 +396,12 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 1726,
+                  "duration": 2062,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-19T15:09:59.279Z",
+                  "startTime": "2026-12-05T17:44:34.730Z",
                   "annotations": [],
                   "attachments": []
                 }
@@ -411,7 +411,49 @@
           ],
           "id": "c31ff144dc4fee3acd0a-95626ecf1b9a13afab3a",
           "file": "app.spec.ts",
-          "line": 112,
+          "line": 114,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "onboarding.spec.ts",
+      "file": "onboarding.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "E2E-11: ekran powitalny przy pierwszym uruchomieniu",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2911,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-05T17:44:36.802Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "fe534f0825407f213faa-480028201ead096678db",
+          "file": "onboarding.spec.ts",
+          "line": 3,
           "column": 5
         }
       ]
@@ -419,9 +461,9 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-11-19T15:09:41.143Z",
-    "duration": 19984.917999999998,
-    "expected": 10,
+    "startTime": "2026-12-05T17:44:10.511Z",
+    "duration": 29289.915,
+    "expected": 11,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0

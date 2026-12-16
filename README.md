@@ -6,6 +6,10 @@ Projekt zrealizowany w ramach pracy inżynierskiej: Wanesa Dziurman, Akademia Te
 
 ## Funkcje
 
+- ciemny motyw „Odważny kontrast” (Space Grotesk, limonkowy akcent), ikona aplikacji i ekran startowy,
+- ekran powitalny w 3 krokach (opis, wybór alergenów, prywatność i zgoda na aparat),
+- ikony 14 alergenów, animowana linia skanera, płynne pojawianie się wyniku, wibracja dopasowana do wyniku,
+
 - profil 14 alergenów zgodny z załącznikiem II rozporządzenia (UE) nr 1169/2011,
 - skanowanie kodów EAN-13, EAN-8, UPC-A i UPC-E aparatem telefonu oraz ręczne wpisanie kodu z walidacją cyfry kontrolnej GS1,
 - analiza produktu: deklarowane alergeny, analiza tekstu składu, ostrzeżenia „może zawierać”,

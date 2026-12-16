@@ -36,6 +36,8 @@ async function scanManually(page: Page, code: string) {
 }
 
 test.beforeEach(async ({ page }) => {
+  // Scenariusze zakładają użytkownika po ekranie powitalnym (osobny test: onboarding.spec.ts).
+  await page.addInitScript(() => localStorage.setItem('alergoskan:onboarded:v1', 'true'));
   await mockOpenFoodFacts(page);
 });
 
@@ -44,15 +46,15 @@ test('E2E-01: pusty profil – podpowiedź prowadzi do ekranu profilu', async ({
   await expect(page.getByTestId('empty-profile-hint')).toBeVisible();
   await page.getByTestId('empty-profile-hint').click();
   await expect(page).toHaveURL(/\/profile$/);
-  await expect(page.getByTestId('allergen-row-gluten')).toBeVisible();
+  await expect(page.getByTestId('allergen-switch-gluten')).toBeVisible();
 });
 
 test('E2E-02: produkt zawierający alergen z profilu – status „danger”', async ({ page }) => {
   await selectAllergens(page, ['milk', 'gluten']);
   await scanManually(page, PRODUCTS.chocolateBar.code);
   await expect(page.getByTestId('status-danger')).toBeVisible();
-  await expect(page.getByTestId('match-milk')).toContainText('zawiera');
-  await expect(page.getByTestId('match-gluten')).toContainText('może zawierać');
+  await expect(page.getByTestId('match-milk')).toContainText('ZAWIERA');
+  await expect(page.getByTestId('match-gluten')).toContainText('MOŻE ZAWIERAĆ');
 });
 
 test('E2E-03: alergen wykryty w tekście składu przy braku znaczników', async ({ page }) => {
@@ -113,5 +115,5 @@ test('E2E-10: profil alergii zachowany po ponownym uruchomieniu', async ({ page 
   await selectAllergens(page, ['sesame']);
   await page.reload();
   await page.goto('/');
-  await expect(page.getByTestId('profile-summary')).toContainText('1 alergenu');
+  await expect(page.getByTestId('profile-summary')).toContainText('1 alergen w profilu');
 });
