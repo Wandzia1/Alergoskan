@@ -1,0 +1,27 @@
+digraph UC {
+  rankdir=LR; graph [fontname="DejaVu Sans", nodesep=0.25, ranksep=0.6, dpi=220, newrank=true];
+  node [fontname="DejaVu Sans", fontsize=12]; edge [fontname="DejaVu Sans", fontsize=10];
+  U [shape=none, label=<<TABLE BORDER="0"><TR><TD><IMG SRC="actor.png"/></TD></TR><TR><TD>Użytkownik<BR/>(osoba z alergią)</TD></TR></TABLE>>];
+  OFF [shape=none, label=<<TABLE BORDER="0"><TR><TD><IMG SRC="actor.png"/></TD></TR><TR><TD>System zewnętrzny<BR/>API Open Food Facts</TD></TR></TABLE>>];
+  subgraph cluster_sys { label="Aplikacja AlergoSkan"; fontsize=14; style=rounded; color="#555555";
+    node [shape=ellipse, style=filled, fillcolor="#F2F4F7", color="#555555"];
+    UC1 [label="UC1 Zarządzaj\nprofilem alergii"];
+    UC2 [label="UC2 Zeskanuj kod\naparatem"];
+    UC3 [label="UC3 Wpisz kod\nręcznie"];
+    UC4 [label="UC4 Wyświetl wynik\nanalizy produktu"];
+    UC5 [label="UC5 Pobierz dane\nproduktu"];
+    UC6 [label="UC6 Przeanalizuj skład\nwzględem profilu"];
+    UC7 [label="UC7 Przeglądaj\nhistorię skanów"];
+    UC8 [label="UC8 Wyczyść\nhistorię"];
+    UC9 [label="UC9 Ponów pobieranie\npo błędzie"];
+  }
+  {rank=same; UC1; UC2; UC3; UC7;}
+  {rank=same; UC4; UC8; UC9;}
+  {rank=same; UC5; UC6;}
+  U -> UC1 [arrowhead=none]; U -> UC2 [arrowhead=none]; U -> UC3 [arrowhead=none]; U -> UC7 [arrowhead=none];
+  UC2 -> UC4 [style=dashed, label="«include»"]; UC3 -> UC4 [style=dashed, label="«include»"];
+  UC4 -> UC5 [style=dashed, label="«include»"]; UC4 -> UC6 [style=dashed, label="«include»"];
+  UC9 -> UC5 [style=dashed, label="«extend»"]; UC8 -> UC7 [style=dashed, label="«extend»"];
+  UC7 -> UC4 [style=dashed, label="«extend»"];
+  UC5 -> OFF [arrowhead=none];
+}

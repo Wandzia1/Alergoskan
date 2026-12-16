@@ -1,0 +1,26 @@
+erDiagram
+    PROFIL ||--o{ ALERGEN_W_PROFILU : zawiera
+    ALERGEN ||--o{ ALERGEN_W_PROFILU : "jest wybrany w"
+    HISTORIA ||--o{ WPIS_HISTORII : "zawiera (max 50)"
+    PROFIL {
+        string klucz "alergoskan:profile:v1"
+    }
+    ALERGEN_W_PROFILU {
+        AllergenId id
+    }
+    ALERGEN {
+        AllergenId id PK
+        string nazwa
+        string[] offTags
+        string[] slowaKluczowe
+    }
+    HISTORIA {
+        string klucz "alergoskan:history:v1"
+    }
+    WPIS_HISTORII {
+        string code PK "kod EAN"
+        string name
+        string brand
+        SafetyStatus status
+        string scannedAt "ISO 8601"
+    }

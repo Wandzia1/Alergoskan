@@ -1,0 +1,18 @@
+digraph A {
+  rankdir=TB; graph [fontname="DejaVu Sans", nodesep=0.3, ranksep=0.45, dpi=220, compound=true];
+  node [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#666666"];
+  edge [color="#444444", arrowsize=0.7];
+  subgraph cluster_p { label="Warstwa prezentacji (src/app, src/components)"; style="rounded,filled"; fillcolor="#E8F0FE"; color="#1F6FEB"; fontsize=12;
+    s1 [label="Ekran Skanuj\n(tabs)/index"]; s2 [label="Ekran Wynik\nproduct/[code]"]; s3 [label="Ekran Historia"]; s4 [label="Ekran Mój profil"];
+    c1 [label="StatusBanner · ProductResult\nAllergenMatchList · ManualCodeInput"]; }
+  subgraph cluster_s { label="Warstwa stanu (src/state, src/hooks)"; style="rounded,filled"; fillcolor="#EAF6EC"; color="#1E6B34"; fontsize=12;
+    ctx [label="AppContext\n(profil, historia)"]; hook [label="useProduct\n(loading/success/error)"]; }
+  subgraph cluster_d { label="Warstwa domeny (src/domain) – czyste funkcje TypeScript"; style="rounded,filled"; fillcolor="#FFF4E0"; color="#7A4F01"; fontsize=12;
+    an [label="analyzeProduct"]; bc [label="barcode\n(walidacja GS1)"]; al [label="allergens\n(14 alergenów UE)"]; }
+  subgraph cluster_i { label="Warstwa infrastruktury (src/api, src/storage)"; style="rounded,filled"; fillcolor="#F2F4F7"; color="#4A5361"; fontsize=12;
+    api [label="Klient Open Food Facts\nfetchProduct · mapOffProduct"]; repo [label="LocalRepository\n(KeyValueStore)"]; }
+  ext [label="API Open Food Facts v2\n(HTTPS, JSON)", shape=box3d, fillcolor="#FFFFFF"];
+  as [label="AsyncStorage\n(pamięć urządzenia)", shape=cylinder, fillcolor="#FFFFFF"];
+  s1 -> bc; s2 -> hook; s2 -> an; s4 -> ctx; s3 -> ctx; s2 -> ctx; s1 -> ctx;
+  hook -> api; ctx -> repo; an -> al; api -> ext; repo -> as;
+}

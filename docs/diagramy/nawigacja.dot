@@ -1,0 +1,8 @@
+digraph N {
+  rankdir=LR; graph [fontname="DejaVu Sans", dpi=220]; node [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="#F2F4F7"]; edge [fontname="DejaVu Sans", fontsize=9];
+  subgraph cluster_t { label="Nawigacja zakładkowa (Tabs)"; style=rounded; fontsize=12;
+    sk [label="Skanuj\n/"]; hi [label="Historia\n/history"]; pr [label="Mój profil\n/profile"]; }
+  wy [label="Wynik analizy\n/product/[code]", fillcolor="#E8F0FE"];
+  sk -> wy [label="skan / kod ręczny"]; hi -> wy [label="wybór wpisu"]; sk -> pr [label="podpowiedź\n(pusty profil)"];
+  wy -> sk [label="wstecz", style=dashed]; wy -> hi [label="wstecz", style=dashed];
+}

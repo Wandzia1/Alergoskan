@@ -1,0 +1,75 @@
+classDiagram
+    direction TB
+    class Product {
+        +code: string
+        +name: string
+        +brand?: string
+        +imageUrl?: string
+        +allergenTags: string[]
+        +traceTags: string[]
+        +ingredientsText?: string
+    }
+    class Allergen {
+        +id: AllergenId
+        +name: string
+        +description: string
+        +offTags: string[]
+        +keywords: string[]
+    }
+    class AnalysisResult {
+        +status: SafetyStatus
+        +matches: AllergenMatch[]
+        +hasData: boolean
+    }
+    class AllergenMatch {
+        +allergenId: AllergenId
+        +source: MatchSource
+        +evidence?: string
+    }
+    class HistoryEntry {
+        +code: string
+        +name: string
+        +brand?: string
+        +status: SafetyStatus
+        +scannedAt: string
+    }
+    class KeyValueStore {
+        <<interface>>
+        +getItem(key) Promise
+        +setItem(key, value) Promise
+        +removeItem(key) Promise
+    }
+    class LocalRepository {
+        -store: KeyValueStore
+        +loadProfile() AllergenId[]
+        +saveProfile(profile)
+        +loadHistory() HistoryEntry[]
+        +addToHistory(entry) HistoryEntry[]
+        +clearHistory()
+    }
+    class MemoryStore
+    class AsyncStorage
+    class FetchProductError {
+        +code: FetchProductErrorCode
+    }
+    class OpenFoodFactsClient {
+        <<module>>
+        +fetchProduct(code, options) Product
+        +mapOffProduct(code, dto) Product
+    }
+    class AnalyzeProduct {
+        <<module>>
+        +analyzeProduct(product, profile)
+        +resolveStatus(matches, hasData)
+    }
+    AnalysisResult "1" *-- "0..14" AllergenMatch
+    AllergenMatch --> Allergen : allergenId
+    AnalyzeProduct ..> Product : używa
+    AnalyzeProduct ..> Allergen : używa
+    AnalyzeProduct ..> AnalysisResult : tworzy
+    OpenFoodFactsClient ..> Product : tworzy
+    OpenFoodFactsClient ..> FetchProductError : zgłasza
+    LocalRepository --> KeyValueStore
+    KeyValueStore <|.. MemoryStore
+    KeyValueStore <|.. AsyncStorage
+    LocalRepository ..> HistoryEntry : przechowuje

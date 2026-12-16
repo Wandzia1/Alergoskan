@@ -1,0 +1,25 @@
+sequenceDiagram
+    autonumber
+    actor U as Użytkownik
+    participant S as Ekran „Skanuj”
+    participant B as barcode.ts
+    participant P as Ekran „Wynik”
+    participant H as useProduct
+    participant A as Klient OFF
+    participant API as API Open Food Facts
+    participant D as analyzeProduct
+    participant R as LocalRepository
+    U->>S: kieruje aparat na kod
+    S->>B: validateBarcode(dane)
+    B-->>S: { valid: true, code }
+    S->>P: router.push(/product/[code])
+    P->>H: useProduct(code)
+    H->>A: fetchProduct(code)
+    A->>API: GET /api/v2/product/{code}?fields=…
+    API-->>A: 200 { status: 1, product }
+    A-->>H: Product (model domenowy)
+    H-->>P: stan success
+    P->>D: analyzeProduct(produkt, profil)
+    D-->>P: { status, matches }
+    P->>R: addToHistory(wpis)
+    P-->>U: baner statusu i lista alergenów

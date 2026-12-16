@@ -1,0 +1,19 @@
+flowchart TD
+    S([Start: produkt i profil]) --> N[Normalizacja tekstu składu,<br/>oddzielenie frazy „może zawierać”]
+    N --> L{Kolejny alergen<br/>z profilu?}
+    L -- nie --> SORT[Sortowanie dopasowań<br/>od najgroźniejszych]
+    L -- tak --> T1{Znacznik w<br/>allergens_tags?}
+    T1 -- tak --> M1[Dopasowanie: ZAWIERA] --> L
+    T1 -- nie --> T2{Słowo kluczowe<br/>w składzie?}
+    T2 -- tak --> M2[Dopasowanie: WYKRYTO W SKŁADZIE] --> L
+    T2 -- nie --> T3{Znacznik w traces_tags<br/>lub słowo we fragmencie<br/>„może zawierać”?}
+    T3 -- tak --> M3[Dopasowanie: MOŻE ZAWIERAĆ] --> L
+    T3 -- nie --> L
+    SORT --> Q1{Jest dopasowanie<br/>ZAWIERA lub SKŁAD?}
+    Q1 -- tak --> D[Status: danger]
+    Q1 -- nie --> Q2{Jest dopasowanie<br/>MOŻE ZAWIERAĆ?}
+    Q2 -- tak --> W[Status: warning]
+    Q2 -- nie --> Q3{Produkt ma dane<br/>o składzie?}
+    Q3 -- tak --> OK[Status: safe]
+    Q3 -- nie --> UNK[Status: unknown]
+    D & W & OK & UNK --> E([Koniec: wynik analizy])

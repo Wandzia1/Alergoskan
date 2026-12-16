@@ -1,0 +1,16 @@
+stateDiagram-v2
+    [*] --> Ładowanie : otwarcie ekranu z kodem
+    Ładowanie --> Sukces : produkt pobrany
+    Ładowanie --> NieZnaleziono : HTTP 404 / status 0
+    Ładowanie --> BłądPołączenia : sieć / timeout / HTTP 5xx
+    BłądPołączenia --> Ładowanie : „Spróbuj ponownie”
+    Sukces --> [*] : powrót
+    NieZnaleziono --> [*] : powrót
+    BłądPołączenia --> [*] : powrót
+    state Sukces {
+        [*] --> Analiza
+        Analiza --> danger
+        Analiza --> warning
+        Analiza --> safe
+        Analiza --> unknown
+    }

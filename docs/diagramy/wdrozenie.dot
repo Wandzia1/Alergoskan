@@ -1,0 +1,12 @@
+digraph W {
+  rankdir=LR; graph [fontname="DejaVu Sans", dpi=220, nodesep=0.4]; node [fontname="DejaVu Sans", fontsize=11]; edge [fontname="DejaVu Sans", fontsize=10];
+  subgraph cluster_phone { label="«urządzenie» iPhone (iOS)"; style="rounded"; color="#333333"; fontsize=12;
+    subgraph cluster_app { label="«środowisko wykonawcze» Expo Go / build EAS"; style="rounded,dashed"; fontsize=11;
+      js [shape=component, label="Pakiet JavaScript\n(React Native, silnik Hermes)"];
+      cam [shape=box, label="Moduł natywny\nexpo-camera (AVFoundation)"];
+      st [shape=cylinder, label="AsyncStorage\nprofil + historia"]; }
+    hw [shape=box3d, label="Aparat\ntelefonu"]; }
+  srv [shape=box3d, label="«serwer» world.openfoodfacts.org\nAPI v2 (REST, JSON)"];
+  js -> cam [dir=both, label="mostek JSI"]; cam -> hw; js -> st;
+  js -> srv [label="HTTPS GET\n(tylko kod EAN)"];
+}
