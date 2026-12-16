@@ -1,13 +1,17 @@
 {
   "expo": {
-    "name": "alergoskan",
+    "name": "AlergoSkan",
     "slug": "alergoskan",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": false,
+      "bundleIdentifier": "pl.dziurman.alergoskan",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Aparat jest używany wyłącznie do odczytu kodów kreskowych produktów spożywczych."
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -19,7 +23,20 @@
       "predictiveBackGestureEnabled": false
     },
     "web": {
-      "favicon": "./assets/favicon.png"
-    }
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Aparat jest używany wyłącznie do odczytu kodów kreskowych produktów spożywczych.",
+          "recordAudioAndroid": false
+        }
+      ]
+    ],
+    "scheme": "alergoskan"
   }
 }
