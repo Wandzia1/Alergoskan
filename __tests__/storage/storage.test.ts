@@ -86,3 +86,17 @@ describe('LocalRepository – ekran powitalny', () => {
     expect(await store.getItem(STORAGE_KEYS.onboarded)).toBe('true');
   });
 });
+
+describe('LocalRepository – usunięcie wszystkich danych', () => {
+  it('usuwa profil, historię i flagę ekranu powitalnego', async () => {
+    const store = new MemoryStore();
+    const repo = new LocalRepository(store);
+    await repo.saveProfile(['milk']);
+    await repo.addToHistory(entry('1'));
+    await repo.saveOnboarded();
+    await repo.resetAll();
+    expect(await repo.loadProfile()).toEqual([]);
+    expect(await repo.loadHistory()).toEqual([]);
+    expect(await repo.loadOnboarded()).toBe(false);
+  });
+});

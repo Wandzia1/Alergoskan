@@ -3,6 +3,9 @@ import React from 'react';
 import ProfileScreen from '../../src/app/(tabs)/profile';
 import { useApp } from '../../src/state/AppContext';
 import { TestProviders } from '../../test-utils/providers';
+
+const mockReplace = jest.fn();
+jest.mock('expo-router', () => ({ useRouter: () => ({ replace: mockReplace, push: jest.fn() }) }));
 import { LocalRepository, MemoryStore } from '../../src/storage/storage';
 
 describe('Ekran „Profil” (test integracyjny z AppProvider i repozytorium)', () => {
@@ -47,6 +50,44 @@ describe('Ekran „Profil” (test integracyjny z AppProvider i repozytorium)', 
     await user.press(screen.getByTestId('allergen-switch-eggs'));
     expect(screen.getByTestId('allergen-switch-eggs')).not.toBeChecked();
     await waitFor(async () => expect(await repo.loadProfile()).toEqual([]));
+  });
+});
+
+describe('Ekran „Profil” – usuwanie wszystkich danych', () => {
+  it('wymaga potwierdzenia, czyści dane i wraca do ekranu powitalnego', async () => {
+    const repo = new LocalRepository(new MemoryStore());
+    await repo.saveProfile(['milk']);
+    await repo.saveOnboarded();
+    const user = userEvent.setup();
+    await render(
+      <TestProviders repository={repo}>
+        <ProfileScreen />
+      </TestProviders>,
+    );
+    await waitFor(() => expect(screen.getByTestId('allergen-switch-milk')).toBeChecked());
+
+    await user.press(screen.getByRole('button', { name: 'Usuń wszystkie dane' }));
+    expect(mockReplace).not.toHaveBeenCalled();
+    expect(await repo.loadProfile()).toEqual(['milk']);
+
+    await user.press(screen.getByRole('button', { name: 'Na pewno? Stuknij ponownie, aby usunąć' }));
+    await waitFor(() => expect(mockReplace).toHaveBeenCalledWith('/onboarding'));
+    expect(await repo.loadProfile()).toEqual([]);
+    expect(await repo.loadOnboarded()).toBe(false);
+    expect(screen.getByTestId('allergen-switch-milk')).not.toBeChecked();
+  });
+
+  it('pozwala anulować usuwanie', async () => {
+    const repo = new LocalRepository(new MemoryStore());
+    const user = userEvent.setup();
+    await render(
+      <TestProviders repository={repo}>
+        <ProfileScreen />
+      </TestProviders>,
+    );
+    await user.press(screen.getByTestId('reset-all'));
+    await user.press(screen.getByRole('button', { name: 'Anuluj' }));
+    expect(screen.getByRole('button', { name: 'Usuń wszystkie dane' })).toBeOnTheScreen();
   });
 });
 

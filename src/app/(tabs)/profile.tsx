@@ -1,5 +1,6 @@
-import React from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useRouter } from 'expo-router';
+import React, { useState } from 'react';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AllergenGrid } from '../../components/AllergenGrid';
 import { LockIcon } from '../../components/Icons';
@@ -9,7 +10,20 @@ import { colors, fonts, radius, spacing } from '../../theme/theme';
 
 export default function ProfileScreen() {
   const insets = useSafeAreaInsets();
-  const { profile, toggleAllergen } = useApp();
+  const router = useRouter();
+  const { profile, toggleAllergen, resetAll } = useApp();
+  // Usunięcie danych wymaga dwóch stuknięć – zabezpieczenie przed przypadkowym naciśnięciem.
+  const [confirming, setConfirming] = useState(false);
+
+  const onReset = async () => {
+    if (!confirming) {
+      setConfirming(true);
+      return;
+    }
+    setConfirming(false);
+    await resetAll();
+    router.replace('/onboarding');
+  };
 
   return (
     <ScrollView
@@ -37,6 +51,24 @@ export default function ProfileScreen() {
           Profil zostaje wyłącznie na tym telefonie. Do bazy produktów wysyłany jest tylko kod kreskowy.
         </Text>
       </View>
+
+      <Pressable
+        accessibilityRole="button"
+        testID="reset-all"
+        onPress={onReset}
+        style={({ pressed }) => [styles.reset, confirming && styles.resetConfirm, pressed && { opacity: 0.8 }]}
+      >
+        <Text style={[styles.resetText, confirming && styles.resetTextConfirm]}>
+          {confirming ? 'Na pewno? Stuknij ponownie, aby usunąć' : 'Usuń wszystkie dane'}
+        </Text>
+      </Pressable>
+      {confirming ? (
+        <Pressable accessibilityRole="button" testID="reset-cancel" onPress={() => setConfirming(false)} style={styles.cancel}>
+          <Text style={styles.cancelText}>Anuluj</Text>
+        </Pressable>
+      ) : (
+        <Text style={styles.resetHint}>Usuwa profil, historię skanów i przywraca ekran powitalny.</Text>
+      )}
     </ScrollView>
   );
 }
@@ -56,5 +88,20 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.border,
   },
+  reset: {
+    minHeight: 52,
+    borderRadius: radius.md + 2,
+    borderWidth: 1,
+    borderColor: colors.dangerSoft,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: spacing.md,
+  },
+  resetConfirm: { backgroundColor: colors.danger, borderColor: colors.danger },
+  resetText: { fontSize: 15, color: colors.dangerSoft, fontFamily: fonts.semibold },
+  resetTextConfirm: { color: colors.onAccent, fontFamily: fonts.bold },
+  resetHint: { fontSize: 13, color: colors.textMuted, textAlign: 'center', marginTop: -8, fontFamily: fonts.regular },
+  cancel: { alignSelf: 'center', minHeight: 44, justifyContent: 'center', paddingHorizontal: spacing.md, marginTop: -8 },
+  cancelText: { fontSize: 15, color: colors.textSecondary, fontFamily: fonts.semibold },
   privacyText: { flex: 1, fontSize: 13, lineHeight: 19, color: colors.textSecondary, fontFamily: fonts.regular },
 });

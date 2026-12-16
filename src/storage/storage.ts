@@ -72,6 +72,11 @@ export class LocalRepository {
     await this.store.setItem(STORAGE_KEYS.onboarded, 'true');
   }
 
+  /** Usuwa wszystkie dane aplikacji z urządzenia (profil, historię, ekran powitalny). */
+  async resetAll(): Promise<void> {
+    await Promise.all(Object.values(STORAGE_KEYS).map((key) => this.store.removeItem(key)));
+  }
+
   async clearHistory(): Promise<void> {
     await this.store.removeItem(STORAGE_KEYS.history);
   }

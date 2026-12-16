@@ -12,6 +12,7 @@ interface AppState {
   toggleAllergen: (id: AllergenId) => void;
   addHistoryEntry: (entry: HistoryEntry) => void;
   clearHistory: () => void;
+  resetAll: () => Promise<void>;
 }
 
 const AppContext = createContext<AppState | null>(null);
@@ -70,9 +71,16 @@ export function AppProvider({
     void repo.clearHistory().then(() => setHistory([]));
   }, [repo]);
 
+  const resetAll = useCallback(async () => {
+    await repo.resetAll();
+    setProfile([]);
+    setHistory([]);
+    setOnboarded(false);
+  }, [repo]);
+
   const value = useMemo(
-    () => ({ ready, profile, history, onboarded, completeOnboarding, toggleAllergen, addHistoryEntry, clearHistory }),
-    [ready, profile, history, onboarded, completeOnboarding, toggleAllergen, addHistoryEntry, clearHistory],
+    () => ({ ready, profile, history, onboarded, completeOnboarding, toggleAllergen, addHistoryEntry, clearHistory, resetAll }),
+    [ready, profile, history, onboarded, completeOnboarding, toggleAllergen, addHistoryEntry, clearHistory, resetAll],
   );
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;

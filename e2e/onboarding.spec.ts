@@ -20,3 +20,19 @@ test('E2E-11: ekran powitalny przy pierwszym uruchomieniu', async ({ page }) => 
   await expect(page.getByTestId('profile-summary')).toBeVisible();
   await expect(page).not.toHaveURL(/onboarding/);
 });
+
+test('E2E-12: usunięcie wszystkich danych przywraca ekran powitalny', async ({ page }) => {
+  await page.goto('/');
+  await page.evaluate(() => {
+    localStorage.setItem('alergoskan:onboarded:v1', 'true');
+    localStorage.setItem('alergoskan:profile:v1', JSON.stringify(['milk']));
+  });
+  await page.goto('/profile');
+  await page.getByTestId('reset-all').click();
+  await expect(page.getByTestId('reset-all')).toContainText('Na pewno?');
+  await page.getByTestId('reset-all').click();
+
+  await expect(page).toHaveURL(/\/onboarding$/);
+  await expect(page.getByTestId('onboarding-step-1')).toBeVisible();
+  expect(await page.evaluate(() => localStorage.getItem('alergoskan:profile:v1'))).toBeNull();
+});
