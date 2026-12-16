@@ -45,7 +45,7 @@ export function StatusBanner({ status, detail, onBack, animate = true }: Props) 
             style={[styles.back, { backgroundColor: colors.background }]}
             testID="back"
           >
-            <ChevronLeftIcon size={22} color={s.bg} strokeWidth={2.8} />
+            <ChevronLeftIcon size={22} color={status === 'unknown' ? colors.text : s.bg} strokeWidth={2.8} />
           </Pressable>
         ) : null}
         <Text style={[styles.kicker, { color: s.fg }]}>WYNIK</Text>
